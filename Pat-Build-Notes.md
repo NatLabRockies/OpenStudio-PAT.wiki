@@ -20,12 +20,8 @@ To prepare a package for S3 follow these steps. Consider automating this process
 # Note the "install" directory should contain a directory named "ruby".
 # Inside "ruby" should be the install tree, bin, lib, etc.
 cd /path/to/ruby/install 
-zip -r ruby-2.0.0-p648-darwin.zip ruby
+tar -czf ruby-2.0.0-p648-darwin.tar.gz ruby
 ```
-
-A prebuilt binary is available.
-
-http://openstudio-resources.s3.amazonaws.com/pat-dependencies/ruby-2.0.0-p648-darwin.zip
 
 ### Download a mongo db binary package
 
@@ -37,7 +33,7 @@ To prepare a package for S3, start with the package from mongodb.com. We need to
 
 ```
 mv mongodb-osx-x86_64-3.2.10 mongo
-zip -r mongodb-3.2.5-darwin.zip mongo
+tar -czf mongodb-3.2.5-darwin.tar.gz mongo
 ```
 
 ### Build OpenStudio-Server docker branch
