@@ -1,5 +1,3 @@
-# PAT Build Notes
-
 ## Build Dependencies
 
 These steps are only required when updating Pat dependencies. Most development can utilize prebuilt binaries post on Amazon S3, http://openstudio-resources.s3.amazonaws.com/pat-dependencies2/. Follow these steps to build new packages and upload to the S3 location.
