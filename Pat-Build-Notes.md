@@ -58,7 +58,18 @@ To build a package for S3 follow these steps.
 cd ../
 tar --exclude .git -czf "OpenStudio-server-$(git -C OpenStudio-server rev-parse --short=10 HEAD)-darwin.tar.gz" OpenStudio-server
 ```
+#### Build OpenStudio-Server docker branch (Dan's variation)
 
+Build a server package, export it to a staging location, and create a tar.gz.  The tar.gz file will be in the export dir
+```
+/path/to/ruby/bin/ruby ./bin/openstudio_meta  install_gems --export="~/openstudioServerExport" 
+```
+
+To build server for running tests
+```
+rm ./server/.bundle/config
+/path/to/ruby/bin/ruby ./bin/openstudio_meta  install_gems --with_test_develop
+```
 ## Build Pat Main Project
 
 Install node, npm, bower, and gulp, and make sure they are in your path.
