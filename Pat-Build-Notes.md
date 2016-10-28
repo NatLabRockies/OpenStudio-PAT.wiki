@@ -46,20 +46,6 @@ git checkout -t origin/dockerize
 cd OpenStudio-server
 ```
 
---ruby-lib-path is a path to a directory containing the openstudio ruby bindings, which will have the name openstudio.bundle or openstudio.so depending on platform.
-
-```
-/path/to/ruby/bin/ruby ./bin/openstudio_meta  install_gems
-/path/to/ruby/bin/ruby ./bin/openstudio_meta  start_local --ruby-lib-path=/path/to/openstudio.[bundle|so]/dir/ /path/to/the_project/
-```
-To build a package for S3 follow these steps.
-
-```
-cd ../
-tar --exclude .git -czf "OpenStudio-server-$(git -C OpenStudio-server rev-parse --short=10 HEAD)-darwin.tar.gz" OpenStudio-server
-```
-#### Build OpenStudio-Server docker branch (Dan's variation)
-
 Build a server package, export it to a staging location, and create a tar.gz.  The tar.gz file will be in the export dir
 ```
 /path/to/ruby/bin/ruby ./bin/openstudio_meta  install_gems --export="~/openstudioServerExport" 
