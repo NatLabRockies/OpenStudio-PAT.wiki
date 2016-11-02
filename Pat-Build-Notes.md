@@ -56,6 +56,13 @@ To build server for running tests
 rm ./server/.bundle/config
 /path/to/ruby/bin/ruby ./bin/openstudio_meta  install_gems --with_test_develop
 ```
+
+On Mac --export seems to have a bug. A workaround is....
+
+```
+tar --exclude .git -czf "OpenStudio-server-$(git -C OpenStudio-server rev-parse --short=10 HEAD)-darwin.tar.gz" OpenStudio-server
+```
+
 ## Build Pat Main Project
 
 Install node, npm, bower, and gulp, and make sure they are in your path.
