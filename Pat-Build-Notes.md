@@ -63,6 +63,11 @@ On Mac --export seems to have a bug. A workaround is....
 tar --exclude .git -czf "OpenStudio-server-$(git -C OpenStudio-server rev-parse --short=10 HEAD)-darwin.tar.gz" OpenStudio-server
 ```
 
+I also hit a problem with libxml-ruby gem. Here is my very hacky hack.
+```
+ln -s /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX10.11.sdk/usr/include/libxml2 /usr/local/include/
+```
+
 ## Build Pat Main Project
 
 Install node, npm, bower, and gulp, and make sure they are in your path.
@@ -82,4 +87,3 @@ Start the Pat application in develop mode.
 ```
 npm run start
 ```
-
