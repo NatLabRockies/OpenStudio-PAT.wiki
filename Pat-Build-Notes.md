@@ -8,12 +8,44 @@ These commands are expected to work equivalently on Mac and Windows provided the
 
 I found that most Ruby installations are not relocatable. If you move the installation tree around, even on the same computer, things break. The reason for this seems to be two fold. One is that shebang lines get generated into the various ruby executables with hard paths to the installation. The second issue is that the ruby library path gets compiled in. This second thing is the real show stopper.
 
-It turns out there is a configure option to fix the problem. Here is a procedure for a relacatable ruby build.
+It turns out there is a configure option to fix the problem. Here is a procedure for a relocatable ruby build.
 
 ```
 brew install ruby-build
 export CONFIGURE_OPTS="--enable-load-relative"
 ruby-build 2.0.0-p648 <path/to/ruby/install/ruby>
+```
+
+*** Update on Mac OS X  ***
+If ruby-build does not detect a recent version (>= 1.0.1) of the openssl library it will try to download and build it, then place it in the ruby install tree. The only problem is that ruby is linked to openssl in a way that does not allow the install tree to be relocated to a different location or a different machine. The solution is the following script that will apply use the ```install_name_tool``` to adjust the libraries so that they are located relative to the ruby executables. This scrip needs to be run from the root of the ruby-build install tree.
+
+```
+require 'pathname'
+
+libs = Pathname.glob('./**/*.bundle')
+dylibs = Pathname.glob('./**/*.dylib')
+libs.concat dylibs
+
+dylibs.each do |lib|
+  File.chmod(0755, lib)
+end
+
+libs.each do |lib|
+  result = `otool -L #{lib}`
+  lines = result.lines
+  lines.each do |line|
+    if line =~ /\/openssl\//
+      puts "*** #{lib} ***"
+      line.strip!
+      line.sub!(/\(.*\)/,'')
+      new_lib = '@executable_path/..' + line.sub(/.*\/openssl\//,'/openssl/')
+      puts line
+      puts new_lib
+      `install_name_tool -change #{line} #{new_lib} #{lib}`
+      puts
+    end
+  end
+end
 ```
 
 To prepare a package for S3 follow these steps. Consider automating this process.
