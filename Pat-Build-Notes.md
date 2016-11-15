@@ -31,17 +31,26 @@ dylibs.each do |lib|
 end
 
 libs.each do |lib|
+  next if (File.ftype(lib) == 'link')
+
   result = `otool -L #{lib}`
   lines = result.lines
   lines.each do |line|
     if line =~ /\/openssl\//
-      puts "*** #{lib} ***"
       line.strip!
       line.sub!(/\(.*\)/,'')
+      next if line.end_with?(':')
+      puts "*** #{lib} ***"
       new_lib = '@executable_path/..' + line.sub(/.*\/openssl\//,'/openssl/')
       puts line
       puts new_lib
-      `install_name_tool -change #{line} #{new_lib} #{lib}`
+      puts Pathname.new(lib).expand_path.to_s.strip
+      if line.strip == Pathname.new(lib).expand_path.to_s.strip
+        puts 'id: '
+        `install_name_tool -id #{new_lib} #{lib}`
+      else
+        `install_name_tool -change #{line} #{new_lib} #{lib}`
+      end
       puts
     end
   end
