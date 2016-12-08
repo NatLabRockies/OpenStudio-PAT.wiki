@@ -128,3 +128,12 @@ Start the Pat application in develop mode.
 ```
 npm run start
 ```
+
+## Create OpenStudio package for PAT developers
+
+In order to avoid forcing PAT developers to build OpenStudio, pre-packaged OpenStudio installers are provided periodically.  These are posted in the pat-dependencies2 bucket on s3, the packages contain the same directory structure as the OpenStudio installer so the development version of PAT sees the same layout as the installed version.  To create these packages from a full OpenStudio installer:
+
+1. Run the full OpenStudio installer, select only the Ruby API, CLI, and EnergyPlus components
+2. Rename the top level installation name from 'openstudio-X.X.X' to 'OpenStudio'
+3. Create an archive with `tar -zcvf OpenStudio2-X.X.X.X-win32.tar.gz OpenStudio` or `tar -zcvf OpenStudio2-X.X.X.X-darwin.tar.gz OpenStudio`
+4. Update manifest.json in OpenStudio-PAT repo
