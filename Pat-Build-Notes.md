@@ -89,7 +89,7 @@ cd OpenStudio-server
 
 Build a server package, export it to a staging location, and create a tar.gz.  The tar.gz file will be in the export dir
 ```
-/path/to/ruby/bin/ruby ./bin/openstudio_meta  install_gems --export="~/openstudioServerExport" 
+/path/to/ruby/bin/ruby ./bin/openstudio_meta  install_gems --export="/full/path/somewhere/openstudioServerExport" 
 ```
 
 To build server for running tests
