@@ -117,7 +117,7 @@ Install node, npm, bower, and gulp, and make sure they are in your path.
 git clone https://github.com/NREL/OpenStudio-PAT.git
 npm install
 bower install
-gulp install-debs
+gulp install-deps
 ```
 Download the latest OpenStudio iteration installer https://github.com/NREL/OpenStudio/releases and run the installer. In the graphical interface, choose <project-root>/depend/OpenStudio as the installation prefix. The minimum required components are the ruby bindings and the openstudio cli. App, Pat, Plugin, etc are not required.
 ```
